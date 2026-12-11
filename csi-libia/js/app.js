@@ -1,4 +1,8 @@
-const API_ENDPOINT = "api/ordersS.php";
+const isLocal =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1";
+
+const API_ENDPOINT = isLocal ? "api/orders.php" : "/api/orders";
 
 const form = document.getElementById("joia-form");
 const formModoTag = document.getElementById("form-modo-tag");
