@@ -6,8 +6,8 @@ header("Access-Control-Allow-Origin: *");
 header("Access-Control-Allow-Methods: GET, POST, PATCH, OPTIONS");
 header("Access-Control-Allow-Headers: Content-Type");
 
-$supabaseBaseUrl = "https://SUA_URL_DO_SUPABASE.supabase.co/rest/v1/joias";
-$supabaseKey     = "SUA_CHAVE_ANON_DO_SUPABASE";
+$supabaseBaseUrl = "https://taxlqyqwchugtwhluimn.supabase.co/rest/v1/joias";
+$supabaseKey     = "sb_publishable_maub3GTWIkhSdNUpqZEkvA_ql0l1rfR";
 
 $method = $_SERVER["REQUEST_METHOD"] ?? "GET";
 
@@ -22,7 +22,7 @@ if (
 ) {
     http_response_code(500);
     echo json_encode([
-        "erro" => "Configure a URL e a chave anon do Supabase em api/joias.php."
+        "erro" => "Configure a URL e a chave anon do Supabase em api/orders.php."
     ]);
     exit;
 }
