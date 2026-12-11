@@ -1,0 +1,316 @@
+:root {
+  --bg-void: #080706;
+  --bg-obsidian: #0e0c0a;
+  --bg-panel: rgba(18, 15, 12, 0.86);
+  --bg-field: rgba(11, 9, 8, 0.92);
+  --border-subtle: rgba(212, 175, 55, 0.16);
+  --border-strong: rgba(235, 213, 171, 0.34);
+  --gold: #c9a24b;
+  --gold-bright: #e3c276;
+  --champagne: #ebd5ab;
+  --text-main: #f5efe4;
+  --text-soft: #b8ad99;
+  --text-muted: #7f7566;
+  --success: #7ec49c;
+  --error: #e07a7a;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(201, 162, 75, 0.11) 0%, transparent 48%),
+    linear-gradient(180deg, var(--bg-void) 0%, var(--bg-obsidian) 100%);
+  color: var(--text-main);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.ambient-glow {
+  position: fixed;
+  top: -180px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 780px;
+  height: 360px;
+  background: radial-gradient(ellipse at center, rgba(227, 194, 118, 0.12), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.site-header {
+  padding: 48px 0 28px;
+  text-align: center;
+}
+
+.brand-crest {
+  display: inline-block;
+  color: var(--gold-bright);
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+  letter-spacing: 0.2em;
+}
+
+.brand-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.5rem, 6vw, 4.1rem);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: var(--champagne);
+  text-transform: uppercase;
+  line-height: 1.1;
+  padding-left: 0.28em;
+}
+
+.header-rule {
+  width: 88px;
+  height: 1px;
+  margin: 18px auto 14px;
+  background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+}
+
+.brand-subtitle {
+  font-size: 0.92rem;
+  font-weight: 300;
+  color: var(--text-soft);
+  letter-spacing: 0.06em;
+}
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-bottom: 48px;
+}
+
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+}
+
+.panel-header {
+  margin-bottom: 24px;
+}
+
+.panel-header-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.panel-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 6px;
+}
+
+.panel h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  font-weight: 500;
+  color: var(--text-main);
+  letter-spacing: 0.02em;
+}
+
+.panel-desc {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+.badge-count {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(201, 162, 75, 0.08);
+  color: var(--champagne);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.form-section-title {
+  margin: 24px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(235, 213, 171, 0.14);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--champagne);
+  letter-spacing: 0.04em;
+}
+
+.form-section-title:first-of-type {
+  margin-top: 0;
+}
+
+.form-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.form-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.form-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--champagne);
+  letter-spacing: 0.02em;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-field);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.92rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.field input::placeholder {
+  color: var(--text-muted);
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 0 3px rgba(227, 194, 118, 0.14);
+  background-color: #13100d;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  color: #120e07;
+  box-shadow: 0 8px 24px rgba(201, 162, 75, 0.22);
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: transparent;
+  border-color: var(--border-strong);
+  color: var(--champagne);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: rgba(235, 213, 171, 0.08);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.feedback {
+  margin-top: 16px;
+  font-size: 0.88rem;
+  min-height: 20px;
+}
+
+.feedback.is-success {
+  color: var(--success);
+}
+
+.feedback.is-error {
+  color: var(--error);
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.joias-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 780px;
+}
+
+.joias-table th {
+  padding: 12px 14px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text}

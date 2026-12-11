@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caelum Joalheria — Alta Joalheria & Acervo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-content">
+      <span class="brand-crest">◆</span>
+     
+      <h1 class="brand-title">CAELUM</h1>
+      <div class="header-rule"></div>
+      <p class="brand-subtitle">Solicitação Sob Medida, Metais Nobres e Gemas Preciosas</p>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="panel" aria-labelledby="form-titulo">
+      <div class="panel-header">
+        <span class="panel-tag" id="form-modo-tag">NOVO REGISTRO</span>
+        <h2 id="form-titulo">Solicitar / Cadastrar Joia</h2>
+        <p class="panel-desc">
+          Preencha os detalhes da criação e os dados de contato para registrar ou alterar uma solicitação.
+        </p>
+      </div>
+
+      <form id="joia-form" novalidate>
+        <input type="hidden" id="joia-id" />
+
+        <div class="form-section-title">Especificações da Joia</div>
+        <div class="form-grid form-grid-4">
+          <div class="field">
+            <label for="tipo_joia">Tipo da Joia</label>
+            <select id="tipo_joia" name="tipo_joia" required>
+              <option value="" disabled selected>Escolha o tipo</option>
+              <option value="Pulseira">Pulseira</option>
+              <option value="Colar">Colar</option>
+              <option value="Brinco">Brinco</option>
+              <option value="Bracelete">Bracelete</option>
+              <option value="Aliança">Aliança</option>
+              <option value="Solitário">Solitário</option>
+              <option value="Anel">Anel</option>
+              <option value="Pingente">Pingente</option>
+              <option value="Tornozeleira">Tornozeleira</option>
+              <option value="Abotoadura">Abotoadura</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="material">Material de Fabricação</label>
+            <select id="material" name="material" required>
+              <option value="" disabled selected>Escolha o material</option>
+              <option value="Ouro 18k Amarelo">Ouro 18k Amarelo</option>
+              <option value="Ouro 18k Branco">Ouro 18k Branco</option>
+              <option value="Ouro 18k Rosé">Ouro 18k Rosé</option>
+              <option value="Ouro 18k Champagne">Ouro 18k Champagne</option>
+              <option value="Ouro 24k">Ouro 24k</option>
+              <option value="Platina 950">Platina 950</option>
+              <option value="Paládio 950">Paládio 950</option>
+              <option value="Prata 950">Prata 950</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="pedra">Pedra Preciosa</label>
+            <select id="pedra" name="pedra" required>
+              <option value="" disabled selected>Escolha a pedra preciosa</option>
+              <option value="Diamante">Diamante</option>
+              <option value="Diamante Champanhe">Diamante Champanhe</option>
+              <option value="Diamante Negro">Diamante Negro</option>
+              <option value="Esmeralda">Esmeralda</option>
+              <option value="Safira Azul">Safira Azul</option>
+              <option value="Safira Rosa">Safira Rosa</option>
+              <option value="Safira Amarela">Safira Amarela</option>
+              <option value="Rubi">Rubi</option>
+              <option value="Tanzanita">Tanzanita</option>
+              <option value="Água-Marinha">Água-Marinha</option>
+              <option value="Alexandrita">Alexandrita</option>
+              <option value="Turmalina Paraíba">Turmalina Paraíba</option>
+              <option value="Morganita">Morganita</option>
+              <option value="Pérola Natural">Pérola Natural</option>
+              <option value="Sem Pedra Preciosa">Sem Pedra Preciosa</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="preco">Preço Estimado (R$)</label>
+            <input
+              type="number"
+              id="preco"
+              name="preco"
+              step="0.01"
+              min="0"
+              placeholder="0.00"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-section-title">Dados de Quem Solicita</div>
+        <div class="form-grid form-grid-3">
+          <div class="field">
+            <label for="solicitante_nome">Nome Completo</label>
+            <input
+              type="text"
+              id="solicitante_nome"
+              name="solicitante_nome"
+              placeholder="Ex.: Ana Montenegro"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="solicitante_telefone">Telefone / WhatsApp</label>
+            <input
+              type="tel"
+              id="solicitante_telefone"
+              name="solicitante_telefone"
+              placeholder="Ex.: (87) 99999-9999"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="solicitante_email">E-mail</label>
+            <input
+              type="email"
+              id="solicitante_email"
+              name="solicitante_email"
+              placeholder="Ex.: ana@email.com"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="btn-submit" class="btn btn-primary">
+            Inserir Solicitação
+          </button>
+          <button type="button" id="btn-cancelar" class="btn btn-secondary hidden">
+            Cancelar Alteração
+          </button>
+        </div>
+      </form>
+
+      <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="catalogo-titulo">
+      <div class="panel-header panel-header-inline">
+        <div>
+          <span class="panel-tag">COLEÇÃO & SOLICITAÇÕES</span>
+          <h2 id="catalogo-titulo">Joias Cadastradas</h2>
+        </div>
+        <span class="badge-count" id="total-pecas">0 peças</span>
+      </div>
+
+      <div class="table-responsive">
+        <table class="joias-table">
+          <thead>
+            <tr>
+              <th>Cód.</th>
+              <th>Tipo de Joia</th>
+              <th>Material</th>
+              <th>Pedra Preciosa</th>
+              <th>Solicitante</th>
+              <th>Contato</th>
+              <th>Preço</th>
+              <th class="col-acoes">Ação</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-joias">
+            <tr>
+              <td colspan="8" class="empty-state">Carregando acervo...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>CAELUM JOALHERIA • PRECISÃO, ELEGÂNCIA E PERMANÊNCIA</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
